@@ -55,6 +55,11 @@ linux1804-64-clang-trunk-qr/opt:
     test-sets:
         - browsertime-clang
 
+linux2404-64-hw/opt:
+    build-platform: linux64/opt
+    test-sets:
+        - webgpu
+
 linux2404-64/opt:
     build-platform: linux64/opt
     test-sets:

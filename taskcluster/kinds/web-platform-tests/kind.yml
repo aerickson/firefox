@@ -409,6 +409,7 @@ tasks:
         worker-type:
             by-test-platform:
                 .*windows.*: win11-64-25h2-webgpu
+                linux2404-64-hw.*: t-linux-talos-2404
                 default: default
 
     web-platform-tests-webgpu-long:
@@ -436,6 +437,7 @@ tasks:
         worker-type:
             by-test-platform:
                 .*windows.*: win11-64-25h2-webgpu
+                linux2404-64-hw.*: t-linux-talos-2404
                 default: default
 
     web-platform-tests-webgpu-backlog:
@@ -478,6 +480,7 @@ tasks:
         worker-type:
             by-test-platform:
                 .*windows.*: win11-64-25h2-webgpu
+                linux2404-64-hw.*: t-linux-talos-2404
                 default: default
 
     web-platform-tests-webgpu-backlog-long:
@@ -507,6 +510,7 @@ tasks:
         worker-type:
             by-test-platform:
                 .*windows.*: win11-64-25h2-webgpu
+                linux2404-64-hw.*: t-linux-talos-2404
                 default: default
 
     web-platform-tests-canvas:

@@ -1302,6 +1302,10 @@ tasks:
                 windows11.*/.*: win11-64-25h2-gpu
                 default: default
         loopback-video: true
+        worker-type:
+            by-test-platform:
+                linux2404-64-hw.*: t-linux-talos-2404
+                default: default
         variants:
             - no-fission
             - webrender-sw+no-fission
