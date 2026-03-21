@@ -453,6 +453,8 @@ unsafe fn adapter_request_device(
                 && capabilities.supports_extension(khr::external_semaphore_fd::NAME)
         });
 
+        log::info!("WebGPU: Vulkan DMA buf supported: {support_dma_buf}");
+
         match (hal_adapter, support_dma_buf) {
             (None, _) => {
                 emit_critical_invalid_note("Vulkan adapter");
