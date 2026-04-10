@@ -1,5 +1,6 @@
 # mypy: allow-untyped-defs
 
+import glob
 import json
 import os
 import re
@@ -234,6 +235,38 @@ def get_bool_pref(default_prefs, extra_prefs, pref):
     return False
 
 
+_VIRTUAL_GPU_VENDORS = {
+    "0x1af4",  # Red Hat / virtio (virtio-gpu)
+    "0x15ad",  # VMware (SVGA)
+    "0x1b36",  # Red Hat QEMU (QXL)
+    "0x1234",  # QEMU (bochs-display, stdvga)
+}
+
+
+def _detect_gpu_type():
+    if sys.platform != "linux":
+        return None
+    found_virtual = False
+    try:
+        for class_file in glob.glob("/sys/bus/pci/devices/*/class"):
+            try:
+                with open(class_file) as f:
+                    pci_class = f.read().strip()
+                if not pci_class.startswith("0x03"):
+                    continue
+                vendor_file = os.path.join(os.path.dirname(class_file), "vendor")
+                with open(vendor_file) as f:
+                    vendor = f.read().strip()
+                if vendor not in _VIRTUAL_GPU_VENDORS:
+                    return "hardware"
+                found_virtual = True
+            except OSError:
+                continue
+    except OSError:
+        pass
+    return "virtual" if found_virtual else "none"
+
+
 def run_info_extras(logger, default_prefs=None, **kwargs):
     extra_prefs = kwargs.get("extra_prefs", [])
     default_prefs = list(default_prefs.items()) if default_prefs is not None else []
@@ -255,6 +288,9 @@ def run_info_extras(logger, default_prefs=None, **kwargs):
                                 bool_pref("remote.events.async.wheel.enabled")),
           "incOriginInit": os.environ.get("MOZ_ENABLE_INC_ORIGIN_INIT") == "1",
           }
+    gpu_type = _detect_gpu_type()
+    if gpu_type is not None:
+        rv["gpu_type"] = gpu_type
     rv.update(run_info_browser_version(**kwargs))
 
     return rv
@@ -289,6 +325,7 @@ def update_properties():
             "remoteAsyncEvents",
             "sessionHistoryInParent",
             "subsuite",
+            "gpu_type",
         ],
         {"os": ["display", "version", "os_version"], "processor": ["bits"]},
     )
